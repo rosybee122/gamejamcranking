@@ -1,0 +1,206 @@
+[gd_scene load_steps=9 format=3 uid="uid://dbhtto2tlnjph"]
+
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="1_pffbc"]
+[ext_resource type="TileSet" uid="uid://bpv4ydr87hwrp" path="res://other/InGodotIconWeLove.tres" id="2_qti6j"]
+[ext_resource type="PackedScene" uid="uid://xewi0jwnq60l" path="res://slingshot.tscn" id="3_58r4r"]
+
+[sub_resource type="Animation" id="Animation_u0xd4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:layer_0/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("break:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TileMap:layer_0/enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("sparks:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_2p1c7"]
+resource_name = "break"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:layer_0/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("break:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 10), Vector2(0, 20), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TileMap:layer_0/enabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("sparks:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_etbbt"]
+_data = {
+"RESET": SubResource("Animation_u0xd4"),
+"break": SubResource("Animation_2p1c7")
+}
+
+[sub_resource type="Curve" id="Curve_ccn0s"]
+min_value = -360.0
+max_value = 360.0
+_data = [Vector2(0.0518018, 220.747), 0.0, -2357.86, 0, 0, Vector2(0.511261, -360), 0.0, 0.0, 0, 0, Vector2(0.75, 106.813), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_fai6x"]
+_data = [Vector2(0.0292793, 0), 0.0, 0.0, 0, 0, Vector2(0.186937, 0.569231), -0.415244, -0.415244, 0, 0, Vector2(0.367117, 0.402198), 0.0, 0.0, 0, 0, Vector2(0.858108, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[node name="brokenwall" type="TileMap" groups=["BROKENWALL"]]
+material = ExtResource("1_pffbc")
+scale = Vector2(3, 3)
+tile_set = ExtResource("2_qti6j")
+format = 2
+layer_0/tile_data = PackedInt32Array(786389, 65546, 0, 786390, 65546, 0, 786391, 65546, 0, 786392, 65546, 0, 786393, 65546, 0, 851925, 65546, 1, 917461, 65546, 1, 982997, 65546, 1, 1048533, 65546, 1, 1114069, 65546, 1, 1179605, 65546, 1, 1245141, 65546, 1, 851926, 65546, 1, 917462, 65546, 1, 982998, 65546, 1, 1048534, 65546, 1, 1114070, 65546, 1, 1179606, 65546, 1, 1245142, 65546, 1, 851927, 65546, 1, 917463, 65546, 1, 982999, 65546, 1, 1048535, 65546, 1, 1114071, 65546, 1, 1179607, 65546, 1, 1245143, 65546, 1, 851928, 65546, 1, 917464, 65546, 1, 983000, 65546, 1, 1048536, 65546, 1, 1114072, 65546, 1, 1179608, 65546, 1, 1245144, 65546, 1, 851929, 65546, 1, 917465, 65546, 1, 983001, 65546, 1, 1048537, 65546, 1, 1114073, 65546, 1, 1179609, 65546, 1, 1245145, 65546, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_etbbt")
+}
+
+[node name="slingshot" parent="." instance=ExtResource("3_58r4r")]
+position = Vector2(-648.333, 176.667)
+scale = Vector2(1, 1)
+
+[node name="break" type="CPUParticles2D" parent="."]
+material = ExtResource("1_pffbc")
+position = Vector2(-649, 247)
+scale = Vector2(0.333333, 0.333333)
+emitting = false
+amount = 30
+lifetime = 3.0
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(20, 40)
+direction = Vector2(0, -1)
+spread = 20.0
+initial_velocity_min = 500.0
+initial_velocity_max = 800.0
+angle_min = -292.7
+angle_max = 210.7
+scale_amount_min = 20.0
+scale_amount_max = 50.0
+
+[node name="TileMap" type="TileMap" parent="."]
+material = ExtResource("1_pffbc")
+tile_set = ExtResource("2_qti6j")
+format = 2
+layer_0/enabled = false
+layer_0/tile_data = PackedInt32Array(786384, 65546, 0, 786385, 65546, 0, 786383, 10, 0, 851919, 10, 3, 851918, 10, 0, 917454, 10, 1, 982990, 10, 1, 1048526, 10, 2, 1048527, 65546, 2, 1048528, 65546, 2, 1048529, 65546, 2, 917455, 65546, 1, 982991, 65546, 1, 917456, 65546, 1, 982992, 65546, 1, 851920, 65546, 1, 851921, 65546, 1, 917457, 65546, 1, 982993, 65546, 1, 1572802, 65546, 0, 1572803, 65546, 0, 1572804, 65546, 0, 458680, 131082, 1, 524216, 131082, 1, 589752, 131082, 1, 655288, 131082, 1, 720824, 131082, 1, 262072, 131082, 1, 327608, 131082, 1, 393144, 131082, 1)
+
+[node name="sparks" type="CPUParticles2D" parent="."]
+material = ExtResource("1_pffbc")
+position = Vector2(-648.333, 242.667)
+emitting = false
+amount = 25
+speed_scale = 1.3
+explosiveness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(50, 60)
+gravity = Vector2(0, 0)
+angle_curve = SubResource("Curve_ccn0s")
+scale_amount_min = 10.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_fai6x")

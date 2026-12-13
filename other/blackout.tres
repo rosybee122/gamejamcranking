@@ -1,0 +1,46 @@
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://byic824pcudt2"]
+
+[ext_resource type="Texture2D" uid="uid://qyhh2s8px7vq" path="res://images/walls.png" id="1_5jbuh"]
+[ext_resource type="Texture2D" uid="uid://dnvm50kra2l0r" path="res://images/platforms.png" id="2_rjihx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cphbd"]
+texture = ExtResource("1_5jbuh")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_in7t0"]
+texture = ExtResource("2_rjihx")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_cphbd")
+sources/1 = SubResource("TileSetAtlasSource_in7t0")

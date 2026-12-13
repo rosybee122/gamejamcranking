@@ -1,0 +1,142 @@
+[gd_scene load_steps=11 format=3 uid="uid://cqttn85mbuiux"]
+
+[ext_resource type="Script" path="res://scripts/movingplatformUD.gd" id="1_tg2m8"]
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="2_fpnb4"]
+[ext_resource type="TileSet" uid="uid://byic824pcudt2" path="res://other/blackout.tres" id="3_n7q1a"]
+[ext_resource type="PackedScene" uid="uid://6rnwukwb6mxv" path="res://rightlever.tscn" id="4_sbiuj"]
+[ext_resource type="Script" path="res://scripts/upleverplatform.gd" id="5_5wlqg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6gb5"]
+size = Vector2(181.375, 59.5005)
+
+[sub_resource type="Animation" id="Animation_cluad"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TileMap:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_wepsx"]
+resource_name = "break"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TileMap:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(4, 4), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_5rmnq"]
+resource_name = "return"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TileMap:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(4, 4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StaticBody2D/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r0tsx"]
+_data = {
+"RESET": SubResource("Animation_cluad"),
+"break": SubResource("Animation_wepsx"),
+"return": SubResource("Animation_5rmnq")
+}
+
+[node name="upmovingplatform" type="CharacterBody2D"]
+rotation = 1.5708
+scale = Vector2(1, -1)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_tg2m8")
+
+[node name="TileMap" type="TileMap" parent="."]
+material = ExtResource("2_fpnb4")
+position = Vector2(-34.9999, -17.0001)
+scale = Vector2(4, 4)
+tile_set = ExtResource("3_n7q1a")
+format = 2
+layer_0/tile_data = PackedInt32Array(1, 131073, 0, 0, 65537, 0, 65535, 1, 0)
+
+[node name="useuless" type="CollisionShape2D" parent="."]
+position = Vector2(-98.75, 14.7498)
+shape = SubResource("RectangleShape2D_a6gb5")
+
+[node name="down" type="Marker2D" parent="."]
+
+[node name="uplever" parent="." instance=ExtResource("4_sbiuj")]
+position = Vector2(0, -25)
+script = ExtResource("5_5wlqg")
+facingleft = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_r0tsx")
+}
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0.999946, 15)
+shape = SubResource("RectangleShape2D_a6gb5")
+
+[connection signal="TURNED" from="uplever" to="." method="_on_rightlever_turned"]
+[connection signal="timeout" from="Timer" to="uplever" method="timeer"]

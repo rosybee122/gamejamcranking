@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://cq5o527kyn028"]
+
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="1_4l580"]
+[ext_resource type="Texture2D" uid="uid://cm62kjhlfe118" path="res://images/chute.png" id="2_cdv13"]
+[ext_resource type="Script" path="res://Sprite2D.gd" id="3_ga5qi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihtq3"]
+size = Vector2(58.3333, 90.6667)
+
+[node name="Node2D" type="Node2D"]
+z_index = 4
+
+[node name="rockshooter" type="Sprite2D" parent="."]
+material = ExtResource("1_4l580")
+scale = Vector2(6, 5)
+texture = ExtResource("2_cdv13")
+script = ExtResource("3_ga5qi")
+
+[node name="Area2D" type="Area2D" parent="rockshooter"]
+collision_layer = 4096
+collision_mask = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rockshooter/Area2D"]
+position = Vector2(0.833332, 10)
+shape = SubResource("RectangleShape2D_ihtq3")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="rockshooter"]
+material = ExtResource("1_4l580")
+offset_left = -32.8333
+offset_top = 4.4
+offset_right = 317.167
+offset_bottom = 104.4
+scale = Vector2(0.2, 0.2)
+theme_override_font_sizes/normal_font_size = 50
+text = "Press E to spawn boxes. Max 3"
+
+[node name="rocktext" type="RichTextLabel" parent="rockshooter"]
+material = ExtResource("1_4l580")
+offset_left = -24.8333
+offset_top = -29.8
+offset_right = 15.1667
+offset_bottom = 70.2
+scale = Vector2(0.3, 0.3)
+theme_override_font_sizes/normal_font_size = 50
+text = "1"
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(-1, -37)
+
+[connection signal="body_entered" from="rockshooter/Area2D" to="rockshooter" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="rockshooter/Area2D" to="rockshooter" method="_on_area_2d_body_exited"]

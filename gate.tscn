@@ -1,0 +1,137 @@
+[gd_scene load_steps=10 format=3 uid="uid://1bugby3g0a4g"]
+
+[ext_resource type="Script" path="res://scripts/gate.gd" id="1_qou3m"]
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="2_28sq0"]
+[ext_resource type="TileSet" uid="uid://bpv4ydr87hwrp" path="res://other/InGodotIconWeLove.tres" id="3_l5p7b"]
+
+[sub_resource type="Animation" id="Animation_s8hfe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TileMap:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TileMap:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_euqd6"]
+resource_name = "close"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TileMap:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -300), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TileMap:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3, 0), Vector2(3, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_l43fp"]
+resource_name = "open"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TileMap:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -300)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TileMap:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3, 3), Vector2(3, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6helk"]
+_data = {
+"RESET": SubResource("Animation_s8hfe"),
+"close": SubResource("Animation_euqd6"),
+"open": SubResource("Animation_l43fp")
+}
+
+[sub_resource type="Curve" id="Curve_nfkld"]
+min_value = -360.0
+max_value = 360.0
+_data = [Vector2(0.0518018, 220.747), 0.0, -2357.86, 0, 0, Vector2(0.511261, -360), 0.0, 0.0, 0, 0, Vector2(0.75, 106.813), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_wn776"]
+_data = [Vector2(0.0292793, 0), 0.0, 0.0, 0, 0, Vector2(0.186937, 0.569231), -0.415244, -0.415244, 0, 0, Vector2(0.367117, 0.402198), 0.0, 0.0, 0, 0, Vector2(0.858108, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[node name="leftgate" type="Node2D"]
+script = ExtResource("1_qou3m")
+
+[node name="TileMap" type="TileMap" parent="."]
+material = ExtResource("2_28sq0")
+scale = Vector2(3, 3)
+tile_set = ExtResource("3_l5p7b")
+format = 2
+layer_0/tile_data = PackedInt32Array(-65537, 196618, 2, 65535, 196618, 2, -1, 196618, 2, 131071, 196618, 2, -131073, 196618, 2, -196609, 196618, 2, -196610, 196618, 2, -131074, 196618, 2, -65538, 196618, 2, -2, 196618, 2, 65534, 196618, 2, 131070, 196618, 2, -196611, 196618, 2, -131075, 196618, 2, -65539, 196618, 2, -3, 196618, 2, 65533, 196618, 2, 131069, 196618, 2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_6helk")
+}
+
+[node name="sparks" type="CPUParticles2D" parent="."]
+material = ExtResource("2_28sq0")
+position = Vector2(-60, -49)
+emitting = false
+amount = 15
+speed_scale = 1.3
+explosiveness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(50, 150)
+gravity = Vector2(0, 0)
+angle_curve = SubResource("Curve_nfkld")
+scale_amount_min = 10.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_wn776")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

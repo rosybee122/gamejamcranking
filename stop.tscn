@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://c62dtrfohxms4"]
+
+[ext_resource type="Script" path="res://scripts/dontgoleft.gd" id="1_r5w5r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0a0kx"]
+
+[node name="stop" type="ShapeCast2D"]
+shape = SubResource("RectangleShape2D_0a0kx")
+target_position = Vector2(0, 0)
+collision_mask = 1024
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("1_r5w5r")

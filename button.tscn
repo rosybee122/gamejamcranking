@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3 uid="uid://c5pu0774tw2cx"]
+
+[ext_resource type="Script" path="res://scripts/button.gd" id="1_77pmp"]
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="2_pm5ry"]
+[ext_resource type="Texture2D" uid="uid://td54ydwi8x2v" path="res://images/buttons.png" id="3_574fn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stqcr"]
+size = Vector2(46.1905, 24)
+
+[sub_resource type="Curve" id="Curve_hn6kl"]
+min_value = -360.0
+max_value = 360.0
+_data = [Vector2(0.0518018, 220.747), 0.0, -2357.86, 0, 0, Vector2(0.511261, -360), 0.0, 0.0, 0, 0, Vector2(0.75, 106.813), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_wvt1q"]
+_data = [Vector2(0.0292793, 0), 0.0, 0.0, 0, 0, Vector2(0.186937, 0.569231), -0.415244, -0.415244, 0, 0, Vector2(0.367117, 0.402198), 0.0, 0.0, 0, 0, Vector2(0.858108, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[node name="BUTTON" type="Node2D" groups=["BUTTONS"]]
+scale = Vector2(2.1, 2)
+script = ExtResource("1_77pmp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = ExtResource("2_pm5ry")
+position = Vector2(0, -25)
+scale = Vector2(2, 1.8)
+texture = ExtResource("3_574fn")
+hframes = 2
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.238096, -20)
+shape = SubResource("RectangleShape2D_stqcr")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(24, -1.6, 13.2, -8.8, -13.6, -8.8, -24, -1.6)
+
+[node name="sparks" type="CPUParticles2D" parent="."]
+material = ExtResource("2_pm5ry")
+position = Vector2(0, -12.5)
+emitting = false
+amount = 5
+speed_scale = 1.3
+explosiveness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(30, 25)
+gravity = Vector2(0, 0)
+angle_curve = SubResource("Curve_hn6kl")
+scale_amount_min = 10.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_wvt1q")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

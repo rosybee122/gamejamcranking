@@ -1,0 +1,193 @@
+[gd_scene load_steps=11 format=3 uid="uid://51oy86pj18ak"]
+
+[ext_resource type="Script" path="res://pickupnote.gd" id="1_ad8dt"]
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="2_nju77"]
+[ext_resource type="Texture2D" uid="uid://csiw7xxesh3do" path="res://images/note.png" id="3_d8rr2"]
+
+[sub_resource type="Curve" id="Curve_tonvy"]
+min_value = -360.0
+max_value = 360.0
+_data = [Vector2(0.0112613, 100.484), 0.0, -2089.76, 0, 0, Vector2(0.353604, 113.143), 0.0, 0.0, 0, 0, Vector2(0.61036, -13.4506), 0.0, 0.0, 0, 0, Vector2(0.849099, 132.132), 0.0, 0.0, 0, 0, Vector2(1, -0.791199), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_6tok1"]
+_data = [Vector2(0.0337838, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wi72o"]
+size = Vector2(49, 43)
+
+[sub_resource type="Animation" id="Animation_rgl68"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Marker2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Marker2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Marker2D/CPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ixjb8"]
+resource_name = "bop"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Marker2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Marker2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.9, 0.9)]
+}
+
+[sub_resource type="Animation" id="Animation_wbk65"]
+resource_name = "poof"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Marker2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Marker2D/CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_papdb"]
+_data = {
+"RESET": SubResource("Animation_rgl68"),
+"bop": SubResource("Animation_ixjb8"),
+"poof": SubResource("Animation_wbk65")
+}
+
+[node name="pickupnote" type="Node2D" groups=["NOTES"]]
+script = ExtResource("1_ad8dt")
+note = 1
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Marker2D"]
+material = ExtResource("2_nju77")
+position = Vector2(0, 12)
+emitting = false
+amount = 50
+lifetime = 0.6
+one_shot = true
+emission_shape = 1
+emission_sphere_radius = 30.0
+direction = Vector2(0, -1)
+gravity = Vector2(0, -100)
+initial_velocity_min = 197.06
+initial_velocity_max = 200.0
+damping_min = 300.0
+damping_max = 300.0
+angle_min = -178.1
+angle_max = 187.3
+angle_curve = SubResource("Curve_tonvy")
+scale_amount_min = 6.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_6tok1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Marker2D"]
+material = ExtResource("2_nju77")
+scale = Vector2(4, 4)
+texture = ExtResource("3_d8rr2")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(827.657, -417.106)
+collision_layer = 512
+collision_mask = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-828.157, 417.606)
+shape = SubResource("RectangleShape2D_wi72o")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_papdb")
+}
+autoplay = "bop"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://cb7g475wxis62"]
+
+[ext_resource type="Script" path="res://scripts/Checkpoint.gd" id="1_5vlwn"]
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="2_mgvgs"]
+[ext_resource type="Texture2D" uid="uid://dci4w22dny8c1" path="res://images/saving.png" id="3_38q1v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tptli"]
+size = Vector2(111, 117)
+
+[node name="Checkpoint" type="Node2D"]
+script = ExtResource("1_5vlwn")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4096
+collision_mask = 4096
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-2.5, -3.5)
+shape = SubResource("RectangleShape2D_tptli")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = ExtResource("2_mgvgs")
+position = Vector2(-2, -1)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("3_38q1v")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+visible = false
+material = ExtResource("2_mgvgs")
+offset_left = -44.0
+offset_top = -89.0
+offset_right = 56.0
+offset_bottom = 11.0
+theme_override_font_sizes/normal_font_size = 30
+text = "\"E\" to save"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

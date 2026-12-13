@@ -1,0 +1,208 @@
+[gd_scene load_steps=13 format=3 uid="uid://pdq1rew8h1ak"]
+
+[ext_resource type="Script" path="res://scripts/box.gd" id="1_pq7q5"]
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="2_soibo"]
+[ext_resource type="Texture2D" uid="uid://js356a8mx0d8" path="res://images/box.png" id="3_w4r1c"]
+[ext_resource type="Material" uid="uid://36jetw42sh1p" path="res://other/background.tres" id="4_wfnlw"]
+[ext_resource type="Texture2D" uid="uid://dso7fwds0t5le" path="res://images/icon.svg" id="5_ai6q3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stdo5"]
+size = Vector2(85, 106)
+
+[sub_resource type="Animation" id="Animation_c5i33"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.6, 1.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("boxparticles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Icon:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.363281, 0.367188)]
+}
+
+[sub_resource type="Animation" id="Animation_tiq07"]
+resource_name = "explode"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.6, 1.6), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("boxparticles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Icon:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.363281, 0.367188), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q6qeh"]
+_data = {
+"RESET": SubResource("Animation_c5i33"),
+"explode": SubResource("Animation_tiq07")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10sva"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjqip"]
+size = Vector2(50, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5gpew"]
+size = Vector2(48, 48)
+
+[node name="BOX" type="CharacterBody2D" groups=["BOX"]]
+z_index = 1
+collision_layer = 225
+collision_mask = 225
+floor_block_on_wall = false
+script = ExtResource("1_pq7q5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+material = ExtResource("2_soibo")
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3_w4r1c")
+hframes = 2
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.5, 8)
+shape = SubResource("RectangleShape2D_stdo5")
+
+[node name="explode" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_q6qeh")
+}
+speed_scale = 1.3
+
+[node name="boxparticles" type="CPUParticles2D" parent="."]
+material = ExtResource("2_soibo")
+emitting = false
+amount = 20
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(10, 10)
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1000.0
+initial_velocity_max = 3000.0
+scale_amount_min = 15.0
+scale_amount_max = 20.0
+
+[node name="Icon" type="Sprite2D" parent="."]
+z_index = 1
+material = ExtResource("4_wfnlw")
+position = Vector2(0.750003, 0.5)
+scale = Vector2(0.363281, 0.367188)
+texture = ExtResource("5_ai6q3")
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="."]
+shape = SubResource("RectangleShape2D_10sva")
+target_position = Vector2(0, 0)
+collision_mask = 128
+
+[node name="Area2D2" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+shape = SubResource("RectangleShape2D_rjqip")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="Area2D3" type="Area2D" parent="."]
+collision_layer = 8192
+collision_mask = 8192
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3"]
+shape = SubResource("RectangleShape2D_rjqip")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5gpew")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="animation_finished" from="explode" to="." method="_on_explode_animation_finished"]
+[connection signal="area_entered" from="Area2D2" to="." method="_on_area_2d_2_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D3" to="." method="_on_area_2d_3_area_entered"]

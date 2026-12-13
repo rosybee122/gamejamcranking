@@ -1,0 +1,154 @@
+[gd_scene load_steps=11 format=3 uid="uid://cexcy3wfvtubq"]
+
+[ext_resource type="Script" path="res://scripts/bee.gd" id="1_3sdfo"]
+[ext_resource type="Material" uid="uid://bj6u6jeeuvijy" path="res://other/darkened.tres" id="2_aj2ww"]
+[ext_resource type="Texture2D" uid="uid://c5xmflbxwixyt" path="res://images/beess.png" id="3_2w4fo"]
+
+[sub_resource type="Animation" id="Animation_em668"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ixp1n"]
+resource_name = "bop"
+length = 0.4
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 2), Vector2(0, -2)]
+}
+
+[sub_resource type="Animation" id="Animation_isum0"]
+resource_name = "die"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_evd3w"]
+_data = {
+"RESET": SubResource("Animation_em668"),
+"bop": SubResource("Animation_ixp1n"),
+"die": SubResource("Animation_isum0")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c75ke"]
+size = Vector2(7, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jokxf"]
+size = Vector2(27.7778, 28.8889)
+
+[sub_resource type="Curve" id="Curve_717ia"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.506757, 0.876923), 0.0, 0.0, 0, 0, Vector2(0.835586, 0.0505495), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="bee" type="CharacterBody2D"]
+scale = Vector2(2.5, 2.5)
+script = ExtResource("1_3sdfo")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = ExtResource("2_aj2ww")
+texture = ExtResource("3_2w4fo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_evd3w")
+}
+speed_scale = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_c75ke")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2048
+collision_mask = 2048
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -2.22222)
+shape = SubResource("RectangleShape2D_jokxf")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+material = ExtResource("2_aj2ww")
+position = Vector2(0, -1.66667)
+emitting = false
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(5, 5)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 48.54
+initial_velocity_max = 48.54
+scale_amount_min = 7.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_717ia")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

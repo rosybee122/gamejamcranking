@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://cmvedy64wu6sg"]
+
+[ext_resource type="Script" path="res://musicplayer.gd" id="1_dvn2f"]
+[ext_resource type="AudioStream" uid="uid://bobfovbb5nsbe" path="res://music/musiccrankingitup.mp3" id="1_xg4mb"]
+[ext_resource type="AudioStream" uid="uid://dahopqjbb1jip" path="res://music/menu yeah.mp3" id="2_bm4ua"]
+[ext_resource type="AudioStream" uid="uid://mk4k0qql2llh" path="res://hitground.mp3" id="4_ucs47"]
+[ext_resource type="AudioStream" uid="uid://bgfkdb5e112dm" path="res://jump.mp3" id="5_mk56b"]
+[ext_resource type="AudioStream" uid="uid://lohovrfpnqto" path="res://somethingbroke.mp3" id="6_s4m81"]
+[ext_resource type="AudioStream" uid="uid://c1x58f2k3figc" path="res://collect.mp3" id="7_2a5td"]
+[ext_resource type="AudioStream" uid="uid://dlo0tm8751xu3" path="res://pushing.mp3" id="8_0gufh"]
+
+[node name="MUSICPLAYER" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_dvn2f")
+
+[node name="main" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_xg4mb")
+
+[node name="menu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_bm4ua")
+volume_db = 10.0
+
+[node name="hitground" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ucs47")
+volume_db = -12.0
+
+[node name="jump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_mk56b")
+volume_db = -12.0
+
+[node name="break" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_s4m81")
+volume_db = -7.0
+
+[node name="collect" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_2a5td")
+volume_db = -7.0
+pitch_scale = 1.1
+
+[node name="push" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_0gufh")
+volume_db = -5.0
+pitch_scale = 1.1
+
+[node name="push2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_0gufh")
+volume_db = 2.0
+pitch_scale = 0.95
